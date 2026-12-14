@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Los tokens se exponen a Tailwind como utilidades: bg-fondo, text-acento, border-borde... */
+@theme inline {
+  --color-fondo: var(--tf-fondo);
+  --color-superficie: var(--tf-superficie);
+  --color-borde: var(--tf-borde);
+  --color-texto: var(--tf-texto);
+  --color-texto-suave: var(--tf-texto-suave);
+  --color-acento: var(--tf-acento);
+  --color-acento-texto: var(--tf-acento-texto);
+  --color-peligro: var(--tf-peligro);
+  --color-exito: var(--tf-exito);
+  --radius-tarjeta: var(--tf-radio);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tf-acento);
+  outline-offset: 2px;
+}

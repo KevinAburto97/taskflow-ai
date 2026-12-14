@@ -1,0 +1,33 @@
+# dependencias
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# pruebas
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# secretos: solo .env.example entra a git
+.env
+.env.*
+!.env.example
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# sistema
+.DS_Store
+*.log
+
+# Claude Code: la configuración personal no se comparte
+.claude/settings.local.json
+
+# Reportes de revisión: notas de trabajo, se quedan en local
+docs/revisiones/

@@ -1,0 +1,27 @@
+/* Tokens de diseño de TaskFlow AI. Cambia aquí la marca de tu tienda; los componentes no llevan colores sueltos. */
+:root {
+  --tf-fondo: #f8fafc;
+  --tf-superficie: #ffffff;
+  --tf-borde: #e2e8f0;
+  --tf-texto: #0f172a;
+  --tf-texto-suave: #475569;
+  --tf-acento: #6d28d9;
+  --tf-acento-texto: #ffffff;
+  --tf-peligro: #b91c1c;
+  --tf-exito: #047857;
+  --tf-radio: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tf-fondo: #0b1220;
+    --tf-superficie: #111a2e;
+    --tf-borde: #23314d;
+    --tf-texto: #e2e8f0;
+    --tf-texto-suave: #94a3b8;
+    --tf-acento: #a78bfa;
+    --tf-acento-texto: #0b1220;
+    --tf-peligro: #f87171;
+    --tf-exito: #34d399;
+  }
+}
