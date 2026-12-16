@@ -1,0 +1,27 @@
+name: Guardarraíles
+
+# Reglas de CLAUDE.md que se comprueban solas en cada PR.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sin-only:
+    name: Sin pruebas con .only
+    runs-on: ubuntu-latest
+    env:
+      # Los datos del PR entran como variables de entorno, nunca interpolados dentro de `run`.
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0 # el script necesita el historial para hallar dónde se separó la rama
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Sin `npm ci`: el script no usa dependencias.
+      - run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/guardarrailes.mts "$BASE_SHA"
