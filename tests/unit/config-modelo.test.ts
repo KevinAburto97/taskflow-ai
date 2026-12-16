@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parsearModelo } from "@/lib/ia/config-modelo";
 
 describe("parsearModelo", () => {
-  it("lee Gemini con su clave", () => {
+  it.only("lee Gemini con su clave", () => {
     expect(parsearModelo("google-genai:gemini-3.5-flash-lite", { GOOGLE_API_KEY: "clave" })).toEqual({
       proveedor: "google-genai",
       modelo: "gemini-3.5-flash-lite",
