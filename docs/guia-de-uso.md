@@ -97,18 +97,18 @@ Por ahora solo funciona en modo demostración; con Supabase el formulario aparec
 
 Para comprobar las restricciones:
 
-- `ana@ejemplo.test` ya es dueña de «Tienda Andina»: `/tienda/nueva` la lleva a `/tienda/tienda-andina/panel`.
-- Cierra sesión y abre `/tienda/tienda-andina`: la página pública se ve; `/tienda/tienda-andina/panel` te envía a iniciar sesión.
-- Con la sesión de Beto, `/tienda/tienda-andina/panel` responde «no encontrada».
-- El identificador `tienda-andina` ya está en uso y `nueva` está reservado: ambos dan error en el campo.
+- `ana@ejemplo.test` ya es dueña de «Andamio Sur»: `/tienda/nueva` la lleva a `/tienda/andamio-sur/panel`.
+- Cierra sesión y abre `/tienda/andamio-sur`: la página pública se ve; `/tienda/andamio-sur/panel` te envía a iniciar sesión.
+- Con la sesión de Beto, `/tienda/andamio-sur/panel` responde «no encontrada».
+- El identificador `andamio-sur` ya está en uso y `nueva` está reservado: ambos dan error en el campo.
 
-Las tiendas creadas se borran al reiniciar el servidor; «Tienda Andina» siempre vuelve.
+Las tiendas creadas se borran al reiniciar el servidor; «Andamio Sur» siempre vuelve.
 
 ### Gestionar el equipo
 
 Solo funciona en modo demostración, igual que crear una tienda.
 
-1. Inicia sesión con `ana@ejemplo.test` y abre el panel de «Tienda Andina»; el enlace «Equipo» lleva a `/tienda/tienda-andina/panel/equipo`.
+1. Inicia sesión con `ana@ejemplo.test` y abre el panel de «Andamio Sur»; el enlace «Equipo» lleva a `/tienda/andamio-sur/panel/equipo`.
 2. Agrega a `beto@ejemplo.test` con un rol (Administración, Ventas o Cliente). La persona debe tener cuenta: un correo sin registrar da error en el campo.
 3. En su fila puedes cambiarle el rol o quitarla. La fila de la dueña no tiene controles.
 

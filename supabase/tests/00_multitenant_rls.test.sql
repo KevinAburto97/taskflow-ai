@@ -1,5 +1,5 @@
 -- Pruebas de RLS con pgTAP. Se corren con: npm run db:test  (supabase test db)
--- Ana es dueña de Tienda Andina; Beto es cliente de Bodega Pacífico. Ninguno ve la organización del otro.
+-- Ana es dueña de Andamio Sur; Beto es cliente de Bodega Pacífico. Ninguno ve la organización del otro.
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(5);
@@ -18,7 +18,7 @@ select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-1111111
 
 select results_eq(
   'select slug from public.organizaciones',
-  $$ values ('tienda-andina'::text) $$,
+  $$ values ('andamio-sur'::text) $$,
   'Ana solo ve su organización'
 );
 select is_empty(

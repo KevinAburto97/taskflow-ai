@@ -35,11 +35,11 @@ async function crearTienda(page: Page, nombre: string, identificador: string) {
 
 test("C1 · una persona sin tienda la crea, queda como dueña y llega al panel", async ({ page }) => {
   await registrar(page);
-  const slug = `maestro-${unico()}`;
-  await crearTienda(page, "Ferretería El Maestro", slug);
+  const slug = `cantera-${unico()}`;
+  await crearTienda(page, "Ferretería La Cantera", slug);
 
   await expect(page).toHaveURL(`/tienda/${slug}/panel`);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ferretería El Maestro");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ferretería La Cantera");
   await expect(page.getByText("Tu rol: Dueña")).toBeVisible();
 });
 
@@ -57,10 +57,10 @@ test("C2 · el identificador se convierte: mayúsculas, espacios, tildes y ñ", 
 });
 
 test("C3 · la página pública se ve sin sesión y una tienda que no existe da «no encontrada»", async ({ page }) => {
-  const respuesta = await page.goto("/tienda/tienda-andina");
+  const respuesta = await page.goto("/tienda/andamio-sur");
   expect(respuesta?.status()).toBe(200);
-  await expect(page).toHaveURL("/tienda/tienda-andina");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tienda Andina");
+  await expect(page).toHaveURL("/tienda/andamio-sur");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Andamio Sur");
   await expect(page.getByRole("link", { name: "Ir al panel" })).toHaveCount(0);
 
   const inexistente = await page.goto(`/tienda/no-existe-${unico()}`);
@@ -69,14 +69,14 @@ test("C3 · la página pública se ve sin sesión y una tienda que no existe da 
 
 test("C4 · un identificador en uso muestra el error en su campo y no crea nada", async ({ page }) => {
   await registrar(page);
-  await crearTienda(page, "Copia de Andina", "Tienda Andina");
+  await crearTienda(page, "Copia de Andamio", "Andamio Sur");
 
   await expect(page).toHaveURL("/tienda/nueva");
   await expect(page.locator("#slug-error")).toHaveText("Ese identificador ya está en uso. Prueba con otro.");
   await expect(page.getByLabel("Identificador")).toHaveAttribute("aria-invalid", "true");
   // Los valores vuelven al formulario; el identificador, ya convertido.
-  await expect(page.getByLabel("Nombre de la tienda")).toHaveValue("Copia de Andina");
-  await expect(page.getByLabel("Identificador")).toHaveValue("tienda-andina");
+  await expect(page.getByLabel("Nombre de la tienda")).toHaveValue("Copia de Andamio");
+  await expect(page.getByLabel("Identificador")).toHaveValue("andamio-sur");
   // Sigue sin tienda: /tienda/nueva le muestra el formulario en lugar de llevarla a un panel.
   await page.goto("/tienda/nueva");
   await expect(page.getByRole("button", { name: "Crear tienda" })).toBeVisible();
@@ -93,22 +93,22 @@ test("C5 y C16 · cada dueña entra a su panel y no al de otra tienda", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Otra tienda");
   await expect(page.getByRole("link", { name: "Ir al panel" })).toBeVisible();
 
-  // La dueña de la tienda nueva no entra al panel de Tienda Andina...
-  const ajeno = await page.goto("/tienda/tienda-andina/panel");
+  // La dueña de la tienda nueva no entra al panel de Andamio Sur...
+  const ajeno = await page.goto("/tienda/andamio-sur/panel");
   expect(ajeno?.status()).toBe(404);
   // ...y recibe lo mismo que con una tienda que no existe.
   const inexistente = await page.goto(`/tienda/no-existe-${unico()}/panel`);
   expect(inexistente?.status()).toBe(404);
   // Pero sí ve su página pública, sin enlace al panel.
-  await page.goto("/tienda/tienda-andina");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tienda Andina");
+  await page.goto("/tienda/andamio-sur");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Andamio Sur");
   await expect(page.getByRole("link", { name: "Ir al panel" })).toHaveCount(0);
 
-  // Ana entra al panel de Tienda Andina y no al de la tienda nueva.
+  // Ana entra al panel de Andamio Sur y no al de la tienda nueva.
   await page.context().clearCookies();
   await entrarComoAna(page);
-  await page.goto("/tienda/tienda-andina/panel");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tienda Andina");
+  await page.goto("/tienda/andamio-sur/panel");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Andamio Sur");
   await expect(page.getByText("Tu rol: Dueña")).toBeVisible();
   const deOtra = await page.goto(`/tienda/${slug}/panel`);
   expect(deOtra?.status()).toBe(404);
@@ -140,17 +140,17 @@ test("C8 · el identificador «nueva» está reservado", async ({ page }) => {
 });
 
 test("C9 · sin sesión, el panel envía a iniciar sesión y después vuelve al panel", async ({ page }) => {
-  await page.goto("/tienda/tienda-andina/panel");
-  await expect(page).toHaveURL("/login?siguiente=%2Ftienda%2Ftienda-andina%2Fpanel");
+  await page.goto("/tienda/andamio-sur/panel");
+  await expect(page).toHaveURL("/login?siguiente=%2Ftienda%2Fandamio-sur%2Fpanel");
 
   await page.getByLabel("Correo").fill("ana@ejemplo.test");
   await page.getByLabel("Contraseña").fill("demo2026x");
   await page.getByRole("button", { name: "Iniciar sesión" }).click();
-  await expect(page).toHaveURL("/tienda/tienda-andina/panel");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tienda Andina");
+  await expect(page).toHaveURL("/tienda/andamio-sur/panel");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Andamio Sur");
 });
 
-for (const ruta of ["/tienda/nueva", "/tienda/tienda-andina/panel"]) {
+for (const ruta of ["/tienda/nueva", "/tienda/andamio-sur/panel"]) {
   test(`C9 · ${ruta} con una sesión que ya no vale envía a iniciar sesión`, async ({ page, context, baseURL }) => {
     // Es lo que pasa al reiniciar el servidor: la cookie sigue en el navegador, pero la sesión ya no existe.
     await context.addCookies([{ name: "tf_sesion_demo", value: "inventada", url: baseURL! }]);
@@ -175,19 +175,19 @@ test("C9 · sin sesión, /tienda/nueva envía a iniciar sesión y después vuelv
 
 test("C10 · quien no es miembro no entra al panel aunque tenga sesión", async ({ page }) => {
   await registrar(page);
-  const respuesta = await page.goto("/tienda/tienda-andina/panel");
+  const respuesta = await page.goto("/tienda/andamio-sur/panel");
   expect(respuesta?.status()).toBe(404);
 });
 
 test("C11 · quien ya es dueña va a su panel en lugar de ver el formulario", async ({ page }) => {
   await entrarComoAna(page);
   await page.goto("/tienda/nueva");
-  await expect(page).toHaveURL("/tienda/tienda-andina/panel");
+  await expect(page).toHaveURL("/tienda/andamio-sur/panel");
 
   // Desde la página pública, la dueña sí ve el enlace al panel.
-  await page.goto("/tienda/tienda-andina");
+  await page.goto("/tienda/andamio-sur");
   await page.getByRole("link", { name: "Ir al panel" }).click();
-  await expect(page).toHaveURL("/tienda/tienda-andina/panel");
+  await expect(page).toHaveURL("/tienda/andamio-sur/panel");
 });
 
 test("C11 · si ya creó su tienda en otra pestaña, el formulario avisa y no crea una segunda", async ({ page, context }) => {
