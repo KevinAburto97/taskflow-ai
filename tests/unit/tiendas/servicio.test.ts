@@ -21,14 +21,14 @@ function repositorioFalso(parcial: Partial<RepositorioTiendas> = {}) {
   return repositorio;
 }
 
-const entrada = { nombre: "Ferretería El Maestro", slug: "el-maestro" };
+const entrada = { nombre: "Ferretería La Cantera", slug: "la-cantera" };
 
 describe("crearTienda", () => {
   it("C1 · crea la tienda y lleva al panel", async () => {
     const repositorio = repositorioFalso();
     const r = await crearTienda(entrada, { repositorio });
-    expect(r).toEqual({ ok: true, destino: "/tienda/el-maestro/panel" });
-    expect(repositorio.crear).toHaveBeenCalledWith({ nombre: "Ferretería El Maestro", slug: "el-maestro" });
+    expect(r).toEqual({ ok: true, destino: "/tienda/la-cantera/panel" });
+    expect(repositorio.crear).toHaveBeenCalledWith({ nombre: "Ferretería La Cantera", slug: "la-cantera" });
   });
 
   it("C2 · envía al repositorio el identificador ya convertido", async () => {
@@ -40,11 +40,11 @@ describe("crearTienda", () => {
 
   it("C4 · identificador en uso: error en el campo y los valores vuelven al formulario", async () => {
     const repositorio = repositorioFalso({ crear: vi.fn(async () => ({ ok: false as const, motivo: "slug_en_uso" as const })) });
-    const r = await crearTienda({ nombre: "  Otra tienda ", slug: "Tienda Andina" }, { repositorio });
+    const r = await crearTienda({ nombre: "  Otra tienda ", slug: "Andamio Sur" }, { repositorio });
     expect(r).toEqual({
       ok: false,
       errores: { slug: MENSAJE_SLUG_EN_USO },
-      valores: { nombre: "Otra tienda", slug: "tienda-andina" },
+      valores: { nombre: "Otra tienda", slug: "andamio-sur" },
     });
     expect(MENSAJE_SLUG_EN_USO).toBe("Ese identificador ya está en uso. Prueba con otro.");
   });
@@ -80,7 +80,7 @@ describe("crearTienda", () => {
 
   it("C11 · quien ya es dueña de una tienda no crea otra", async () => {
     const repositorio = repositorioFalso({
-      misTiendas: vi.fn(async () => [{ id: "t1", nombre: "Tienda Andina", slug: "tienda-andina", rol: "duena" as const }]),
+      misTiendas: vi.fn(async () => [{ id: "t1", nombre: "Andamio Sur", slug: "andamio-sur", rol: "duena" as const }]),
     });
     const r = await crearTienda(entrada, { repositorio });
     expect(r).toMatchObject({ ok: false, mensaje: MENSAJE_YA_TIENES_TIENDA });
@@ -90,15 +90,15 @@ describe("crearTienda", () => {
 
   it.each(["cliente", "vendedor", "admin"] as const)("C12 · ser %s de otra tienda no impide crear la propia", async (rol) => {
     const repositorio = repositorioFalso({
-      misTiendas: vi.fn(async () => [{ id: "t1", nombre: "Tienda Andina", slug: "tienda-andina", rol }]),
+      misTiendas: vi.fn(async () => [{ id: "t1", nombre: "Andamio Sur", slug: "andamio-sur", rol }]),
     });
-    expect(await crearTienda(entrada, { repositorio })).toEqual({ ok: true, destino: "/tienda/el-maestro/panel" });
+    expect(await crearTienda(entrada, { repositorio })).toEqual({ ok: true, destino: "/tienda/la-cantera/panel" });
   });
 
   it("C13 · si el repositorio responde con fallo, muestra el mensaje para reintentar", async () => {
     const repositorio = repositorioFalso({ crear: vi.fn(async () => ({ ok: false as const, motivo: "fallo" as const })) });
     const r = await crearTienda(entrada, { repositorio });
-    expect(r).toMatchObject({ ok: false, mensaje: MENSAJE_FALLO, valores: { nombre: "Ferretería El Maestro", slug: "el-maestro" } });
+    expect(r).toMatchObject({ ok: false, mensaje: MENSAJE_FALLO, valores: { nombre: "Ferretería La Cantera", slug: "la-cantera" } });
   });
 
   it("C13 · si el repositorio lanza un error, no muestra el detalle técnico", async () => {
@@ -143,7 +143,7 @@ describe("crearTienda", () => {
       // Dos consultas de 6 segundos: cada una cabe en el límite, las dos juntas no.
       const repositorio = repositorioFalso({
         misTiendas: vi.fn(() => tras(6_000, [] as TiendaConRol[])),
-        crear: vi.fn(() => tras(6_000, { ok: true as const, tienda: { nombre: "Ferretería El Maestro", slug: "el-maestro" } })),
+        crear: vi.fn(() => tras(6_000, { ok: true as const, tienda: { nombre: "Ferretería La Cantera", slug: "la-cantera" } })),
       });
       let r: Awaited<ReturnType<typeof crearTienda>> | undefined;
       void crearTienda(entrada, { repositorio }).then((resultado) => {

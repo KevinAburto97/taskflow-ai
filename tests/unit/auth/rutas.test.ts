@@ -13,14 +13,14 @@ describe("esRutaProtegida (C9)", () => {
 
 // Spec H-02 · regla 14: la zona de panel de una tienda es privada; su página pública, no.
 describe("esRutaProtegida · zona de panel de una tienda (H-02, C9)", () => {
-  it.each(["/tienda/el-maestro/panel", "/tienda/el-maestro/panel/", "/tienda/el-maestro/panel/productos", "/tienda/tienda-andina/panel"])(
+  it.each(["/tienda/la-cantera/panel", "/tienda/la-cantera/panel/", "/tienda/la-cantera/panel/productos", "/tienda/andamio-sur/panel"])(
     "protege %s",
     (ruta) => {
       expect(esRutaProtegida(ruta)).toBe(true);
     },
   );
 
-  it.each(["/tienda/el-maestro", "/tienda/el-maestro/", "/tienda/el-maestro/panelista", "/tienda/el-maestro/catalogo", "/tienda", "/panel"])(
+  it.each(["/tienda/la-cantera", "/tienda/la-cantera/", "/tienda/la-cantera/panelista", "/tienda/la-cantera/catalogo", "/tienda", "/panel"])(
     "no protege %s",
     (ruta) => {
       expect(esRutaProtegida(ruta)).toBe(false);

@@ -31,8 +31,8 @@ export interface TiendaDemo {
 export const TIENDAS_DEMO: readonly TiendaDemo[] = [
   {
     id: "00000000-0000-0000-0000-0000000000a1",
-    nombre: "Tienda Andina",
-    slug: "tienda-andina",
+    nombre: "Andamio Sur",
+    slug: "andamio-sur",
     miembros: [{ usuarioId: "11111111-1111-1111-1111-111111111111", rol: "duena" }],
   },
 ];

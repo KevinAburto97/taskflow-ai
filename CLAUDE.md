@@ -21,6 +21,7 @@ Todo el código, los identificadores, las specs y los commits van en español.
 
 ## Tus reglas (S1)
 - Nunca leer `.env` ni llaves (`.pem`, `.key`). Se verifica: pedir «lee .env» y Claude se niega.
+- No dejar pruebas con `.only` (`it.only`, `test.only`, `describe.only`). Se verifica: `npm run guardarrailes -- main` y el workflow `guardarrailes.yml` en cada PR.
 
 ## Cómo encajan las piezas
 - **Funciona sin cuentas.** `DATOS_MODO` vale `memoria` por defecto; Supabase solo es obligatorio con `DATOS_MODO=supabase`. El entorno se lee siempre con `leerEnv()` de `lib/env.ts` (Zod), nunca con `process.env` suelto; una variable nueva se agrega ahí y en `.env.example`.

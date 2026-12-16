@@ -83,7 +83,7 @@ Prioridad: alta · Depende de: H-01
 - **C13 (error)** · **Given** que el servicio de datos falla o no responde en 10 segundos, **When** crea la tienda, **Then** ve un mensaje para reintentar y no queda nada a medias.
 - **C14 (error)** · **Given** la sesión vencida con el formulario abierto, **When** lo envía, **Then** va a `/login` y no se crea nada.
 - **C15 (error)** · **Given** un visitante sin sesión, **When** consulta la tabla de organizaciones, **Then** no obtiene filas: solo puede ver una tienda si conoce su identificador.
-- **C16** · **Given** el modo demostración, **When** `beto@ejemplo.test` crea una tienda, **Then** entra a su panel; `ana@ejemplo.test` entra al de `tienda-andina` y no al de Beto.
+- **C16** · **Given** el modo demostración, **When** `beto@ejemplo.test` crea una tienda, **Then** entra a su panel; `ana@ejemplo.test` entra al de `andamio-sur` y no al de Beto.
 
 ### H-03 · Agregar miembros y asignar roles
 Como dueña o admin, quiero agregar a mi equipo con un rol, para repartir el trabajo. Spec: `specs/H-03.md`.

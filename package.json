@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "guardarrailes": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/guardarrailes.mts",
     "test:e2e": "playwright test",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db"

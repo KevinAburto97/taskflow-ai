@@ -283,3 +283,34 @@ No se escribió código de producción.
 - **Decisiones de la IA por confirmar:** precio guardado en céntimos; categorías en lista cerrada; un producto se retira, no se borra; el catálogo vive en la página pública de la tienda; el carrito exige sesión y se guarda en el servidor; el carrito usa el precio vigente y no reserva stock.
 - **Diferencias con el backlog:** las tres specs tienen más criterios que el backlog, y H-05 deja fuera «preguntar al asistente» porque el asistente aún no existe. El backlog se alinea al aprobar.
 - No se escribió código ni pruebas.
+
+## La tienda de ejemplo pasa a llamarse «Andamio Sur»
+
+- **Decisión de la persona dueña del producto:** la tienda de ejemplo deja de llamarse «Tienda Andina» y pasa a «Andamio Sur» (`andamio-sur`), un nombre ligado al rubro de equipos y materiales de construcción. Lo eligió entre cinco propuestas de la IA.
+- **Qué cambió:** el nombre y el identificador en las specs H-02 a H-07, el backlog, la guía de uso, los pendientes de base de datos, los datos de ejemplo, `supabase/seed.sql` y su prueba, y las pruebas unitarias y E2E. El producto de ejemplo «Cemento Andino Tipo V» pasó a «Cemento Portland Tipo V».
+- **Qué no cambió:** las entradas anteriores de esta bitácora y los reportes de `docs/revisiones/`, que conservan el nombre que tenía la tienda cuando se escribieron.
+- **Verificación:** 277 pruebas unitarias, 36 E2E, typecheck y lint en verde.
+- **Sin verificar:** `supabase/seed.sql` y su prueba pgTAP, porque no hay Supabase local.
+- Sin commit.
+
+## Segunda tienda de ejemplo y estabilidad de las E2E
+
+- **Decisión de la persona dueña del producto:** «Ferretería El Maestro» deja de usarse como tienda de ejemplo, porque «Maestro» es una cadena real. El reemplazo, «Ferretería La Cantera» (`la-cantera`), lo eligió la IA entre los nombres propuestos antes; cambió en la spec H-02 y en las pruebas.
+- **`.env.example` restaurado:** el README, la guía y `CLAUDE.md` lo nombran como referencia de las variables.
+- **E2E con el servidor recién arrancado:** fallaban de forma intermitente, sobre todo en el equipo. Con un servidor ya abierto pasaban, y por eso no se había visto. Cambios en `playwright.config.ts`: 15 segundos de espera por comprobación, un calentamiento previo (`e2e/calentamiento.ts`) que visita cada ruta una vez, y dos pruebas en paralelo como máximo.
+- **Causa no identificada:** con más pruebas en paralelo, algún clic en «Quitar» o «Cambiar» no surtía efecto. Con dos en paralelo pasó 36 de 36 en tres corridas seguidas. No se sabe si es solo carga del servidor de desarrollo o un defecto real que aparece bajo concurrencia.
+- Rama local `cambio/nombre-tienda`, sin commit ni push.
+
+## Guardarraíl determinista: «no dejar pruebas con .only»
+
+- **Qué se pidió:** convertir la regla en una comprobación automática, con pruebas primero.
+- **Rojo:** `tests/unit/guardarrailes/sin-only.test.ts` falló porque `lib/guardarrailes/sin-only.ts` no existía.
+- **Qué se hizo:** función pura en `lib/guardarrailes/sin-only.ts`, script `scripts/guardarrailes.mts` (lee el diff contra la base, imprime `::error file=…,line=…::` y termina con código 1) y workflow `.github/workflows/guardarrailes.yml` en cada `pull_request`, con `permissions: contents: read` y la base del PR por variable de entorno.
+- **Decisiones de la IA, por confirmar:**
+  1. La regla no estaba en `CLAUDE.md`; se agregó en «Tus reglas (S1)».
+  2. Solo se reportan las marcas en líneas agregadas por el PR, no las que ya existían.
+  3. El script recibe la base como argumento y valida su forma, para que un dato del PR no se lea como opción de git.
+  4. `tsconfig.json` incluye ahora `**/*.mts` y `allowImportingTsExtensions`, para que el script pase por typecheck.
+- **Límites conocidos:** no interpreta expresiones regulares literales ni el código dentro de `${}` en una plantilla; no ve archivos nuevos sin `git add`.
+- **Sin verificar:** el workflow no ha corrido en GitHub; el script se probó en local (códigos 0, 1 y 2).
+

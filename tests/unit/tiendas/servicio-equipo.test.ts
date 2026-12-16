@@ -13,7 +13,7 @@ import type { RepositorioEquipo } from "@/lib/tiendas/tipos";
 
 // Spec H-03 · el servicio se prueba con un repositorio falso: sin red y sin almacén.
 const MENSAJE_FALLO = "No pudimos completar la operación. Inténtalo de nuevo.";
-const slug = "el-maestro";
+const slug = "la-cantera";
 
 type Motivo = "sin_sesion" | "sin_permiso" | "no_registrada" | "ya_es_miembro" | "no_es_miembro" | "es_duena" | "fallo";
 const falla = (motivo: Motivo) => vi.fn(async () => ({ ok: false as const, motivo }));

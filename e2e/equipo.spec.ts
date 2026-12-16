@@ -2,7 +2,7 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 
 // Spec H-03 · Agregar miembros y asignar roles. Corre en modo demostración (datos en memoria).
 // El servidor conserva los datos entre corridas: cada prueba registra sus cuentas y crea su tienda.
-// No se modifica «Tienda Andina», que usan las pruebas de H-02.
+// No se modifica «Andamio Sur», que usan las pruebas de H-02.
 test.skip(Boolean(process.env.E2E_SUPABASE), "H-03 todavía no trabaja con Supabase (limitación temporal de la spec)");
 
 const contrasena = "obra2026x";
@@ -84,8 +84,11 @@ test("C1, C3 y C4 · la dueña agrega a una persona, le cambia el rol y la quita
   await esperarRolGuardado(page, slug, miembro.correo, "admin");
   // Regla 3 · como admin ya ve el enlace «Equipo» en el panel, y lo lleva a la pantalla.
   await miembro.page.goto(`/tienda/${slug}/panel`);
-  await miembro.page.getByRole("link", { name: "Equipo", exact: true }).click();
-  await expect(miembro.page).toHaveURL(`/tienda/${slug}/panel/equipo`);
+  // En desarrollo, un clic hecho antes de que la página termine de activarse se puede perder: se reintenta.
+  await expect(async () => {
+    await miembro.page.getByRole("link", { name: "Equipo", exact: true }).click();
+    await expect(miembro.page).toHaveURL(`/tienda/${slug}/panel/equipo`, { timeout: 3000 });
+  }).toPass({ timeout: 20_000 });
   await expect(miembro.page.getByRole("heading", { level: 1 })).toHaveText("Equipo");
 
   // C4 · quitar
@@ -118,7 +121,7 @@ test("C5 · la lista muestra a la dueña primero y sin controles en su fila", as
 
 test("C7 · la dueña de una tienda no ve el equipo de otra", async ({ page }) => {
   await duenaConTienda(page);
-  expect((await page.goto("/tienda/tienda-andina/panel/equipo"))?.status()).toBe(404);
+  expect((await page.goto("/tienda/andamio-sur/panel/equipo"))?.status()).toBe(404);
   expect((await page.goto(`/tienda/no-existe-${unico()}/panel/equipo`))?.status()).toBe(404);
 });
 
@@ -162,13 +165,13 @@ test("C11 · el correo vacío o mal formado muestra el error en su campo", async
 });
 
 test("C12 · sin sesión, o con una sesión que ya no vale, la pantalla del equipo envía a iniciar sesión", async ({ page, context, baseURL }) => {
-  await page.goto("/tienda/tienda-andina/panel/equipo");
-  await expect(page).toHaveURL("/login?siguiente=%2Ftienda%2Ftienda-andina%2Fpanel%2Fequipo");
+  await page.goto("/tienda/andamio-sur/panel/equipo");
+  await expect(page).toHaveURL("/login?siguiente=%2Ftienda%2Fandamio-sur%2Fpanel%2Fequipo");
 
   // Una cookie inventada pasa el proxy: la página tiene que comprobar la sesión por su cuenta.
   await context.addCookies([{ name: "tf_sesion_demo", value: "inventada", url: baseURL! }]);
-  await page.goto("/tienda/tienda-andina/panel/equipo");
-  await expect(page).toHaveURL("/login?siguiente=%2Ftienda%2Ftienda-andina%2Fpanel%2Fequipo");
+  await page.goto("/tienda/andamio-sur/panel/equipo");
+  await expect(page).toHaveURL("/login?siguiente=%2Ftienda%2Fandamio-sur%2Fpanel%2Fequipo");
 });
 
 test("C12 · con la sesión vencida, enviar el formulario lleva a iniciar sesión y no agrega a nadie", async ({ page, browser, context }) => {
